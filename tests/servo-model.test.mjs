@@ -53,5 +53,21 @@ test("the panel declares four individually identified SG90 elements", async () =
     openings.map(([, attributes]) => attributes.match(/channel="([^"]+)"/)?.[1]),
     ["0", "1", "2", "3"],
   );
+  assert.deepEqual(
+    openings.map(([, attributes]) => attributes.match(/controller-id="([^"]+)"/)?.[1]),
+    ["pca9685-1", "pca9685-1", "pca9685-1", "pca9685-1"],
+  );
+  assert.equal(openings.some(([, attributes]) => /\bcontroller=/.test(attributes)), false);
   assert.equal(html.includes("gar-sg90-four-pack"), false);
+});
+
+test("Product markup selects public component views without styling private DOM", async () => {
+  const html = await readFile(new URL("../panel/index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../panel/studio.css", import.meta.url), "utf8");
+  assert.equal((html.match(/appearance="compact"/g) ?? []).length, 4);
+  assert.equal((html.match(/appearance="channels"/g) ?? []).length, 1);
+  for (const privateSelector of [
+    ".servo-card", ".servo-drawing", ".servo-body", ".servo-horn",
+    ".servo-reading", ".hardware-card", ".board-visual", ".channel-list",
+  ]) assert.equal(css.includes(privateSelector), false, privateSelector);
 });

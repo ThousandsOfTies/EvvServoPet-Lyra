@@ -4,3 +4,6 @@
 [submodule "sources/gar-tools"]
 	path = sources/gar-tools
 	url = https://github.com/ThousandsOfTies/gar-tools
+[submodule "sources/board-lyra-plus"]
+	path = sources/board-lyra-plus
+	url = https://github.com/ThousandsOfTies/gar-board-lyra-plus.git

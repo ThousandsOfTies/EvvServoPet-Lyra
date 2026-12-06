@@ -99,7 +99,6 @@ i2c_overlay="${capsule_dir}/rk3506-gar-servo-pet-i2c1-overlay.dts"
 health_hook="${capsule_dir}/health"
 
 required_files=(
-  "$GAR_HARDWARE_BINDING"
   "$GAR_TARGET_ARTIFACT_MANIFEST"
   "$GAR_APP_ENTRYPOINT"
   "$GAR_APP_README"
@@ -110,6 +109,9 @@ required_files=(
   "$i2c_overlay"
   "$health_hook"
 )
+if [[ "${1:-}" != clean ]]; then
+  required_files+=("$GAR_HARDWARE_BINDING")
+fi
 for required in "${required_files[@]}"; do
   [[ -f "$required" ]] || die "required input is missing: $required"
 done

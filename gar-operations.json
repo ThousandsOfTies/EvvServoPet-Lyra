@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "operations": {
+    "verify-simulation": {
+      "description": "Exercise the native App and virtual drivers through this Product panel",
+      "entrypoint": "tests/verify-vagrant.py",
+      "runtime": "python",
+      "timeout_seconds": 60,
+      "result": "json",
+      "result_fields": [
+        "ok",
+        "checks",
+        "scope"
+      ]
+    }
+  }
+}

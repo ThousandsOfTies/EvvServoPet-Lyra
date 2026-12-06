@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "id": "gar-servo-pet-lyra",
+  "components": {
+    "application": "sources/gar-servo-pet",
+    "tools": "sources/gar-tools",
+    "board": "sources/board-lyra-plus"
+  },
+  "board_profile": "buildroot-spinand",
+  "hardware": {
+    "i2c": "hardware/i2c.csv",
+    "connections": "hardware/connections.csv",
+    "servo_calibration": "hardware/servo-calibration.csv",
+    "i2c_contract": {
+      "components": "hardware/components.csv",
+      "connections": "hardware/connections.csv",
+      "interfaces": "hardware/interfaces.csv",
+      "board_component": "board",
+      "product": "gar-servo-pet"
+    }
+  },
+  "build": {
+    "backend": "native-make",
+    "recipes": {
+      "target_app": {
+        "commands": [
+          [
+            "bash",
+            "scripts/target/package.sh"
+          ]
+        ],
+        "clean_commands": [
+          [
+            "bash",
+            "scripts/target/package.sh",
+            "clean"
+          ]
+        ],
+        "environment_command": [
+          "python3",
+          "tools/product.py",
+          "build-environment"
+        ],
+        "configuration": "config/product.env"
+      }
+    }
+  },
+  "deployment": {
+    "manager": "gar-target",
+    "application_id": "gar-servo-pet",
+    "manifest": "config/artifact.json"
+  },
+  "simulation": {
+    "native_artifact": {
+      "architecture": "x86_64",
+      "linkage": "static",
+      "validator": "tools/product.py",
+      "sources": [
+        "product.json",
+        "sources/gar-servo-pet/src",
+        "sources/gar-servo-pet/app.json",
+        "simulation",
+        "panel",
+        "hardware",
+        "sources/gar-tools/targets/linux-device/runtime/i2c-stub",
+        "sources/gar-tools/targets/linux-device/runtime/web-bridge",
+        "sources/gar-tools/targets/linux-device/runtime/hardware-csv",
+        "sources/gar-tools/web-simulator/components"
+      ],
+      "commands": [
+        [
+          "make",
+          "-B",
+          "-C",
+          "sources/gar-tools/targets/linux-device/runtime/i2c-stub",
+          "CC={cc}",
+          "BIN={build}/cuse_i2c"
+        ],
+        [
+          "{cc}",
+          "-std=c11",
+          "-D_POSIX_C_SOURCE=200809L",
+          "-O2",
+          "-Isources/gar-servo-pet/src",
+          "sources/gar-servo-pet/src/main.c",
+          "sources/gar-servo-pet/src/config.c",
+          "sources/gar-servo-pet/src/motion.c",
+          "sources/gar-servo-pet/src/pca9685.c",
+          "-o",
+          "{build}/gar-servoctl"
+        ]
+      ],
+      "outputs": [
+        "cuse_i2c",
+        "gar-servoctl"
+      ],
+      "entrypoint": "simulation/server.py",
+      "output": "artifacts/native-simulation"
+    },
+    "snapshot": {
+      "hardware": "hardware",
+      "bridge": false,
+      "services": [
+        {
+          "name": "devices",
+          "root": true,
+          "command": [
+            "/usr/bin/python3",
+            "{host}",
+            "devices",
+            "--root",
+            "{root}"
+          ]
+        },
+        {
+          "name": "panel",
+          "requires": [
+            "devices"
+          ],
+          "command": [
+            "/usr/bin/python3",
+            "simulation/server.py"
+          ],
+          "environment": {
+            "GAR_SERVOCTL": "{root}/build/gar-servoctl",
+            "GAR_BRIDGE_HOST": "127.0.0.1",
+            "GAR_BRIDGE_PORT": "8080",
+            "GAR_BRIDGE_ALLOWED_HOSTS": "127.0.0.1,localhost",
+            "GAR_PANEL_PORT": "8767"
+          }
+        }
+      ],
+      "health_url": "http://127.0.0.1:8080/api/simulation",
+      "health_service": "panel"
+    }
+  },
+  "evv": {
+    "validator": "tools/product.py",
+    "target_build": "scripts/product-target-build.sh"
+  }
+}

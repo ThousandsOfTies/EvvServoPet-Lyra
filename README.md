@@ -1,5 +1,14 @@
 # GarServoPet-Lyra
 
+ブラウザシミュレーション：[Motion Studio](panel/README.md)。Productルートで
+
+```sh
+python sources/gar-tools/web-simulator/serve.py --panel panel --port 8766
+```
+
+を実行し、ブラウザで http://127.0.0.1:8766 を開くと、VMなしで4サーボのデモを操作できます。
+
+
 GarServoPet の Luckfox Lyra Plus（RK3506）製品リポジトリです。1つの
 Application Capsule `gar-servo-pet` と、1つの物理ターゲット
 `luckfox-rk3506` を固定して構成します。
@@ -17,7 +26,7 @@ GarServoPet-Lyra/
     luckfox-rk3506.env.example    # SDK/toolchain設定例
     product.env
   hardware/
-    binding.json                  # Lyra I2C1との固定binding
+    interfaces.csv               # Lyra I2C1のProduct要求
     i2c.csv                       # /dev/i2c-1 runtime設定
     connections.csv
     servo-calibration.csv
@@ -118,3 +127,5 @@ cd /opt/gar/apps/gar-servo-pet
 
 引数なしのservice modeとhealth hookは非駆動です。明示的な `probe` や動作命令を
 実行する前に配線と機構の安全を確認してください。
+
+VirtualBoxでCプログラムを動かす手順は [simulation/README.md](simulation/README.md) を参照してください。専用VMの操作画面は <http://127.0.0.1:8767/> です。

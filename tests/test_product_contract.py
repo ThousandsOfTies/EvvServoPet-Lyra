@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import unittest
+import importlib.util
 from pathlib import Path
 
 
@@ -13,9 +14,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 class ProductContractTests(unittest.TestCase):
     def test_repository_has_one_fixed_target_contract(self) -> None:
-        binding = json.loads(
-            (REPO_ROOT / "hardware" / "binding.json").read_text(encoding="utf-8")
-        )
+        spec=importlib.util.spec_from_file_location('selected_product',REPO_ROOT/'tools/product.py')
+        product=importlib.util.module_from_spec(spec);spec.loader.exec_module(product)
+        binding=product.hardware_binding(REPO_ROOT)
         artifact = json.loads(
             (REPO_ROOT / "config" / "artifact.json").read_text(encoding="utf-8")
         )
@@ -31,9 +32,10 @@ class ProductContractTests(unittest.TestCase):
         self.assertTrue((REPO_ROOT / "scripts" / "target" / "package.sh").is_file())
 
     def test_runtime_i2c_matches_binding(self) -> None:
-        binding = json.loads(
-            (REPO_ROOT / "hardware" / "binding.json").read_text(encoding="utf-8")
-        )["interfaces"][0]
+        spec=importlib.util.spec_from_file_location('selected_product',REPO_ROOT/'tools/product.py')
+        product=importlib.util.module_from_spec(spec);spec.loader.exec_module(product)
+        binding=product.hardware_binding(REPO_ROOT)
+        binding=binding["interfaces"][0]
         with (REPO_ROOT / "hardware" / "i2c.csv").open(
             encoding="utf-8", newline=""
         ) as handle:

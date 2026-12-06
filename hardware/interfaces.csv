@@ -1,0 +1,2 @@
+id,component_id,runtime_name,controller,frequency_hz,logic_voltage_v,pin_group,keep_rails
+servo-bus,pca9685-1,pca9685-1,I2C1,100000,3.3,,
