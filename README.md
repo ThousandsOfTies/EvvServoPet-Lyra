@@ -1,4 +1,18 @@
-# GarServoPet-Lyra
+# EvvServoPet-Lyra
+
+## Embedded Workbench
+
+Clone this repository with its submodules and install the Embedded Workbench
+Python package in Linux or WSL. From the Product root:
+
+```sh
+evv product validate
+evv product build
+```
+
+The Product composition validates. Building for the physical target requires the RK3506 Buildroot toolchain and runtime sysroot. The build produces local artifacts.
+
+## GarServoPet-Lyra
 
 ブラウザシミュレーション：[Motion Studio](panel/README.md)。Productルートで
 
