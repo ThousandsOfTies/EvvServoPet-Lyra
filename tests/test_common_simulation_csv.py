@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 @contextmanager
 def server_module():
     with patch.dict(os.environ):
-        spec=importlib.util.spec_from_file_location('csv_simulator_server',ROOT/'simulation/server.py')
+        spec=importlib.util.spec_from_file_location('csv_simulator_server',ROOT/'sources/gar-servo-pet/simulation/server.py')
         server=importlib.util.module_from_spec(spec);spec.loader.exec_module(server)
         yield server
 

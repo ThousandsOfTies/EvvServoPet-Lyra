@@ -59,8 +59,7 @@
         "product.json",
         "sources/gar-servo-pet/src",
         "sources/gar-servo-pet/app.json",
-        "simulation",
-        "panel",
+        "sources/gar-servo-pet/simulation",
         "hardware",
         "sources/gar-tools/targets/linux-device/runtime/i2c-stub",
         "sources/gar-tools/targets/linux-device/runtime/web-bridge",
@@ -94,7 +93,7 @@
         "cuse_i2c",
         "gar-servoctl"
       ],
-      "entrypoint": "simulation/server.py",
+      "entrypoint": "sources/gar-servo-pet/simulation/server.py",
       "output": "artifacts/native-simulation"
     },
     "snapshot": {
@@ -119,9 +118,10 @@
           ],
           "command": [
             "/usr/bin/python3",
-            "simulation/server.py"
+            "sources/gar-servo-pet/simulation/server.py"
           ],
           "environment": {
+            "GAR_PRODUCT_ROOT": "{root}",
             "GAR_SERVOCTL": "{root}/build/gar-servoctl",
             "GAR_BRIDGE_HOST": "127.0.0.1",
             "GAR_BRIDGE_PORT": "8080",

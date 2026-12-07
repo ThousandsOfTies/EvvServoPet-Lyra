@@ -14,10 +14,10 @@ The Product composition validates. Building for the physical target requires the
 
 ## GarServoPet-Lyra
 
-ブラウザシミュレーション：[Motion Studio](panel/README.md)。Productルートで
+ブラウザシミュレーション：[Motion Studio](https://github.com/ThousandsOfTies/gar-servo-pet/tree/c21facf036c8d4e1ff5423bf74502ff66942c816/simulation/panel)。Productルートで
 
 ```sh
-python sources/gar-tools/web-simulator/serve.py --panel panel --port 8766
+python sources/gar-tools/web-simulator/serve.py --panel sources/gar-servo-pet/simulation/panel --port 8766
 ```
 
 を実行し、ブラウザで http://127.0.0.1:8766 を開くと、VMなしで4サーボのデモを操作できます。
@@ -50,7 +50,7 @@ GarServoPet-Lyra/
   sources/
     gar-servo-pet/                # 共通Application Capsule submodule
     gar-tools/                    # 共通Target Pack submodule
-  panel/                          # ブラウザシミュレータ
+  sources/gar-servo-pet/simulation/panel/  # 共通 Motion Studio
 ```
 
 `scripts/product-target-build.sh` は固定値を設定して

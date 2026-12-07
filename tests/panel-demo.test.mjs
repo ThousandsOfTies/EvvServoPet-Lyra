@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { demoState, sequenceAngles } from '../panel/components/demo-model.mjs';
-import { channelPulse } from '../panel/components/servo-model.mjs';
-import { PanelTransport } from '../panel/components/panel-transport.js';
+import { demoState, sequenceAngles } from '../sources/gar-servo-pet/simulation/panel/components/demo-model.mjs';
+import { channelPulse } from '../sources/gar-servo-pet/simulation/panel/components/servo-model.mjs';
+import { PanelTransport } from '../sources/gar-servo-pet/simulation/panel/components/panel-transport.js';
 
 test('demo outputs only four bounded 50 Hz channels; off clears all output', () => {
   const state = demoState([-10, 90, 200, NaN]);

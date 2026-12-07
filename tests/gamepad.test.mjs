@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { stick, GamepadReader } from '../panel/components/gamepad-model.mjs';
-import { gamepadAngles, gamepadMotion } from '../panel/components/demo-model.mjs';
+import { stick, GamepadReader } from '../sources/gar-servo-pet/simulation/panel/components/gamepad-model.mjs';
+import { gamepadAngles, gamepadMotion } from '../sources/gar-servo-pet/simulation/panel/components/demo-model.mjs';
 
 function pad(axes = [0, 0], pressed = []) {
   return { connected:true, mapping:'standard', axes,

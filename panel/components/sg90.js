@@ -1,2 +1,0 @@
-// Compatibility entry; implementation belongs to gar-tools.
-export * from '../../sources/gar-tools/web-simulator/components/sg90.js';

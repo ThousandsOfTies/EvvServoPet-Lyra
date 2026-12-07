@@ -7,7 +7,7 @@ import {
   emptyPca9685State,
   normalisePca9685State,
   pulseToPreviewAngle,
-} from "../panel/components/servo-model.mjs";
+} from "../sources/gar-servo-pet/simulation/panel/components/servo-model.mjs";
 
 test("an empty PCA9685 state has sixteen stopped channels", () => {
   const state = emptyPca9685State();
@@ -39,7 +39,7 @@ test("untrusted bridge values are bounded before rendering", () => {
 });
 
 test("the panel declares four individually identified SG90 elements", async () => {
-  const panelUrl = new URL("../panel/index.html", import.meta.url);
+  const panelUrl = new URL("../sources/gar-servo-pet/simulation/panel/index.html", import.meta.url);
   const html = await readFile(panelUrl, "utf8");
   const openings = [...html.matchAll(/<gar-sg90\s+([^>]+)>/g)];
   const closings = [...html.matchAll(/<\/gar-sg90>/g)];
@@ -62,8 +62,8 @@ test("the panel declares four individually identified SG90 elements", async () =
 });
 
 test("Product markup selects public component views without styling private DOM", async () => {
-  const html = await readFile(new URL("../panel/index.html", import.meta.url), "utf8");
-  const css = await readFile(new URL("../panel/studio.css", import.meta.url), "utf8");
+  const html = await readFile(new URL("../sources/gar-servo-pet/simulation/panel/index.html", import.meta.url), "utf8");
+  const css = await readFile(new URL("../sources/gar-servo-pet/simulation/panel/studio.css", import.meta.url), "utf8");
   assert.equal((html.match(/appearance="compact"/g) ?? []).length, 4);
   assert.equal((html.match(/appearance="channels"/g) ?? []).length, 1);
   for (const privateSelector of [
