@@ -8,7 +8,13 @@ Python package in Linux or WSL. From the Product root:
 ```sh
 evv product validate
 evv product build
+evv product build --for simulation
 ```
+
+仮想 I²C は CUSE を使います。専用 Linux ゲストで root の `evv product sim start` を
+実行すると、App のネイティブコントローラーを WebPanel から操作できます。
+`evv product sim test` で仮想 PWM の出力と全出力停止を確認し、
+`evv product sim stop` で停止します。
 
 The Product composition validates. Building for the physical target requires the RK3506 Buildroot toolchain and runtime sysroot. The build produces local artifacts.
 
