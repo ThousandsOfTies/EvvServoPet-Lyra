@@ -19,9 +19,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes device-tree-compiler gcc-arm-linux-gnueabihf
           make check
-          node --check panel/components/servo-model.mjs
-          node --check panel/components/pca9685.js
-          node --check panel/components/sg90.js
+          for component in servo-model.mjs pca9685.js sg90.js; do
+            node --check "sources/gar-servo-pet/simulation/panel/components/$component"
+            node --check "sources/gar-tools/web-simulator/components/$component"
+          done
           make -B -C sources/gar-servo-pet target-build \
             TARGET_CC=arm-linux-gnueabihf-gcc TARGET_LDFLAGS=-static
           readelf -h sources/gar-servo-pet/build/target/gar-servoctl \
