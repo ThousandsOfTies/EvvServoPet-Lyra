@@ -177,47 +177,58 @@ if [[ -e "$artifact_root" ]]; then
     die "refusing to replace an artifact root not owned by GarServoPet-Lyra: $artifact_root"
 fi
 
-sdk_root="${GAR_LUCKFOX_SDK_ROOT:-${LUCKFOX_LYRA_SDK_ROOT:-}}"
-if [[ -z "$sdk_root" && -d "${repo_root}/../LuckFox/luckfox-lyra-sdk-250815" ]]; then
-  sdk_root="$(realpath "${repo_root}/../LuckFox/luckfox-lyra-sdk-250815")"
-fi
-triple="${GAR_LUCKFOX_TRIPLE:-arm-none-linux-gnueabihf}"
-toolchain_bin="${GAR_LUCKFOX_TOOLCHAIN_BIN:-}"
-runtime_root="${GAR_LUCKFOX_RUNTIME_ROOT:-}"
-if [[ -n "$sdk_root" ]]; then
-  toolchain_bin="${toolchain_bin:-${sdk_root}/prebuilts/gcc/linux-x86/arm/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf/bin}"
-  runtime_root="${runtime_root:-${sdk_root}/output/buildroot/target}"
-fi
-if [[ -n "$toolchain_bin" ]]; then
-  toolchain_bin="$(realpath -m "$toolchain_bin")"
-fi
-if [[ -n "$runtime_root" ]]; then
-  runtime_root="$(realpath -m "$runtime_root")"
-fi
+# Optional self-contained ARM hard-float build. Never infer a vendor SDK.
+static_tools="${EVV_ARMHF_DTC_DIR:-}"
+if [[ -n "$static_tools" ]]; then
+  [[ "$static_tools" == /* && -d "$static_tools" ]] || die "Expected an absolute ARMv7 DTC directory"
+  triple=arm-linux-gnueabihf
+  target_cc="$(command -v "${triple}-gcc")" || die "Install gcc-arm-linux-gnueabihf"
+  toolchain_bin="$(dirname "$target_cc")"
+  dt_bin="$static_tools"
+else
+  sdk_root="${GAR_LUCKFOX_SDK_ROOT:-${LUCKFOX_LYRA_SDK_ROOT:-}}"
+  if [[ -z "$sdk_root" && -d "${repo_root}/../LuckFox/luckfox-lyra-sdk-250815" ]]; then
+    sdk_root="$(realpath "${repo_root}/../LuckFox/luckfox-lyra-sdk-250815")"
+  fi
+  triple="${GAR_LUCKFOX_TRIPLE:-arm-none-linux-gnueabihf}"
+  toolchain_bin="${GAR_LUCKFOX_TOOLCHAIN_BIN:-}"
+  runtime_root="${GAR_LUCKFOX_RUNTIME_ROOT:-}"
+  if [[ -n "$sdk_root" ]]; then
+    toolchain_bin="${toolchain_bin:-${sdk_root}/prebuilts/gcc/linux-x86/arm/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf/bin}"
+    runtime_root="${runtime_root:-${sdk_root}/output/buildroot/target}"
+  fi
+  if [[ -n "$toolchain_bin" ]]; then
+    toolchain_bin="$(realpath -m "$toolchain_bin")"
+  fi
+  if [[ -n "$runtime_root" ]]; then
+    runtime_root="$(realpath -m "$runtime_root")"
+  fi
 
-target_cc="${TARGET_CC:-}"
-if [[ -z "$target_cc" && -n "$toolchain_bin" ]]; then
-  target_cc="${toolchain_bin}/${triple}-gcc"
-elif [[ -z "$target_cc" ]]; then
-  target_cc="$(command -v "${triple}-gcc" || true)"
-fi
-if [[ -n "$target_cc" && "$target_cc" != */* ]]; then
-  target_cc="$(command -v "$target_cc" || true)"
-fi
-[[ -n "$target_cc" && -x "$target_cc" ]] || {
-  cat >&2 <<EOF
-luckfox-rk3506 package: official RK3506 compiler was not found.
-Set GAR_LUCKFOX_SDK_ROOT in config/luckfox-rk3506.env, or set
-GAR_LUCKFOX_TOOLCHAIN_BIN and GAR_LUCKFOX_RUNTIME_ROOT directly.
+  target_cc="${TARGET_CC:-}"
+  if [[ -z "$target_cc" && -n "$toolchain_bin" ]]; then
+    target_cc="${toolchain_bin}/${triple}-gcc"
+  elif [[ -z "$target_cc" ]]; then
+    target_cc="$(command -v "${triple}-gcc" || true)"
+  fi
+  if [[ -n "$target_cc" && "$target_cc" != */* ]]; then
+    target_cc="$(command -v "$target_cc" || true)"
+  fi
+  [[ -n "$target_cc" && -x "$target_cc" ]] || {
+    cat >&2 <<EOF
+  luckfox-rk3506 package: official RK3506 compiler was not found.
+  Set GAR_LUCKFOX_SDK_ROOT in config/luckfox-rk3506.env, or set
+  GAR_LUCKFOX_TOOLCHAIN_BIN and GAR_LUCKFOX_RUNTIME_ROOT directly.
 EOF
-  exit 1
-}
-[[ -n "$runtime_root" && -d "$runtime_root" ]] || \
-  die "Luckfox Buildroot target runtime is missing: ${runtime_root:-unset}"
-case "$(uname -m)" in
-  x86_64|amd64) ;;
-  *) die "the official Luckfox SDK compiler requires an x86_64 build host" ;;
-esac
+    exit 1
+  }
+  [[ -n "$runtime_root" && -d "$runtime_root" ]] || \
+    die "Luckfox Buildroot target runtime is missing: ${runtime_root:-unset}"
+  case "$(uname -m)" in
+    x86_64|amd64) ;;
+    *) die "the official Luckfox SDK compiler requires an x86_64 build host" ;;
+  esac
+  dt_bin="${runtime_root}/usr/bin"
+fi
 
 readelf_tool="${GAR_LUCKFOX_READELF:-}"
 if [[ -z "$readelf_tool" && -n "$toolchain_bin" && -x "${toolchain_bin}/${triple}-readelf" ]]; then
@@ -266,26 +277,36 @@ fi
 
 dt_tools=(dtc fdtget fdtoverlay fdtput)
 for tool in "${dt_tools[@]}"; do
-  [[ -x "${runtime_root}/usr/bin/${tool}" ]] || \
-    die "Luckfox runtime Device Tree tool is missing: ${runtime_root}/usr/bin/${tool}"
-  tool_header="$($readelf_tool -h "${runtime_root}/usr/bin/${tool}")"
+  [[ -x "${dt_bin}/${tool}" ]] || \
+    die "Luckfox runtime Device Tree tool is missing: ${dt_bin}/${tool}"
+  tool_header="$($readelf_tool -h "${dt_bin}/${tool}")"
   grep -Eq 'Class:[[:space:]]+ELF32' <<<"$tool_header" || \
     die "Luckfox runtime tool is not ELF32: $tool"
   grep -Eq 'Machine:[[:space:]]+ARM' <<<"$tool_header" || \
     die "Luckfox runtime tool is not ARM: $tool"
+  if [[ -n "$static_tools" ]]; then
+    tool_info="$("$readelf_tool" -l -d -A "${dt_bin}/${tool}")"
+    grep -Eq 'Tag_CPU_arch:[[:space:]]+v7' <<<"$tool_info" || die "Expected ARMv7: $tool"
+    grep -Eq 'Tag_ABI_VFP_args:[[:space:]]+VFP registers' <<<"$tool_info" || die "Expected hard-float: $tool"
+    if grep -Eq 'INTERP|NEEDED' <<<"$tool_info"; then
+      die "Device Tree tool must be statically linked: $tool"
+    fi
+  fi
 done
-libfdt_source="$(readlink -f "${runtime_root}/usr/lib/libfdt.so.1" 2>/dev/null || true)"
-[[ -n "$libfdt_source" && -f "$libfdt_source" ]] || \
-  die "Luckfox runtime libfdt.so.1 is missing"
-case "$libfdt_source" in
-  "${runtime_root}/"*) ;;
-  *) die "libfdt resolves outside the Luckfox runtime: $libfdt_source" ;;
-esac
-libfdt_header="$($readelf_tool -h "$libfdt_source")"
-grep -Eq 'Class:[[:space:]]+ELF32' <<<"$libfdt_header" || \
-  die "Luckfox runtime libfdt is not ELF32"
-grep -Eq 'Machine:[[:space:]]+ARM' <<<"$libfdt_header" || \
-  die "Luckfox runtime libfdt is not ARM"
+if [[ -z "$static_tools" ]]; then
+  libfdt_source="$(readlink -f "${runtime_root}/usr/lib/libfdt.so.1" 2>/dev/null || true)"
+  [[ -n "$libfdt_source" && -f "$libfdt_source" ]] || \
+    die "Luckfox runtime libfdt.so.1 is missing"
+  case "$libfdt_source" in
+    "${runtime_root}/"*) ;;
+    *) die "libfdt resolves outside the Luckfox runtime: $libfdt_source" ;;
+  esac
+  libfdt_header="$($readelf_tool -h "$libfdt_source")"
+  grep -Eq 'Class:[[:space:]]+ELF32' <<<"$libfdt_header" || \
+    die "Luckfox runtime libfdt is not ELF32"
+  grep -Eq 'Machine:[[:space:]]+ARM' <<<"$libfdt_header" || \
+    die "Luckfox runtime libfdt is not ARM"
+fi
 
 work_dir="$(mktemp -d "/tmp/${GAR_APP_ID}-luckfox-rk3506.XXXXXX")"
 next_root=""
@@ -313,9 +334,11 @@ install -D -m 0755 "$target_configurer" "${app_package}/configure-target"
 install -D -m 0755 "$health_hook" "${app_package}/health"
 install -D -m 0644 "$i2c_overlay" "${app_package}/$(basename "$i2c_overlay")"
 for tool in "${dt_tools[@]}"; do
-  install -D -m 0755 "${runtime_root}/usr/bin/${tool}" "${app_package}/tools/${tool}"
+  install -D -m 0755 "${dt_bin}/${tool}" "${app_package}/tools/${tool}"
 done
-install -D -m 0644 "$libfdt_source" "${app_package}/lib/libfdt.so.1"
+if [[ -z "$static_tools" ]]; then
+  install -D -m 0644 "$libfdt_source" "${app_package}/lib/libfdt.so.1"
+fi
 
 artifact_parent="$(dirname "$artifact_root")"
 artifact_name="$(basename "$artifact_root")"

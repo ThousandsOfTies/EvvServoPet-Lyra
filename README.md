@@ -16,7 +16,7 @@ evv product build --for simulation
 `evv product sim test` で仮想 PWM の出力と全出力停止を確認し、
 `evv product sim stop` で停止します。
 
-The Product composition validates. Building for the physical target requires the RK3506 Buildroot toolchain and runtime sysroot. The build produces local artifacts.
+The default build uses the RK3506 Buildroot toolchain and runtime sysroot. For a standalone cross-build, see [Optional static ARMv7 build on Debian / WSL](#optional-static-armv7-build-on-debian--wsl).
 
 ## GarServoPet-Lyra
 
@@ -149,3 +149,21 @@ cd /opt/gar/apps/gar-servo-pet
 実行する前に配線と機構の安全を確認してください。
 
 VirtualBoxでCプログラムを動かす手順は [simulation/README.md](simulation/README.md) を参照してください。専用VMの操作画面は <http://127.0.0.1:8767/> です。
+
+## Optional static ARMv7 build on Debian / WSL
+
+Install the Debian ARM hard-float cross compiler, binutils, libc6-dev-armhf-cross,
+make, flex and bison. Build the four Device Tree utilities outside the Product.
+Use a separate checkout for the ARM build.
+
+```sh
+git clone --depth 1 --branch v1.7.2 https://github.com/dgibson/dtc.git "$HOME/dtc-armhf"
+make -C "$HOME/dtc-armhf" -j4 CC=arm-linux-gnueabihf-gcc NO_PYTHON=1 NO_YAML=1 NO_VALGRIND=1 STATIC_BUILD=1 LDFLAGS=-static dtc fdtget fdtput fdtoverlay
+evv product validate
+EVV_ARMHF_DTC_DIR="$HOME/dtc-armhf" evv product build
+```
+
+This explicitly selects static ARMv7 hard-float binaries for the application and
+each tool. libfdt is linked into the tools, so no shared libfdt is packaged on
+this path. The SDK path remains the default. The package still includes the
+Product's board configuration and overlay. Building never applies them to hardware.
