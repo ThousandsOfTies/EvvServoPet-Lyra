@@ -29,7 +29,7 @@ python repos/tools/web-simulator/serve.py --panel repos/app/simulation/panel --p
 を実行し、ブラウザで http://127.0.0.1:8766 を開くと、VMなしで4サーボのデモを操作できます。
 
 
-GarServoPet の Luckfox Lyra Plus（RK3506）製品リポジトリです。1つの
+EvvServoPet の Luckfox Lyra Plus（RK3506）製品リポジトリです。1つの
 Application Capsule `evv-app-servo-pet` と、1つの物理ターゲット
 `luckfox-rk3506` を固定して構成します。
 

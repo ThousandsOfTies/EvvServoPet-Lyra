@@ -1,6 +1,6 @@
 # EvvServoPet-Lyra hardware
 
-このディレクトリは、Lyra版GarServoPet固有の配線と機械校正を所有します。
+このディレクトリは、Lyra版EvvServoPet固有の配線と機械校正を所有します。
 
 - `interfaces.csv`: RK3506 I2C1、速度・電圧などProductの電気的要求
 - `i2c.csv`: applicationが使う `/dev/i2c-1` とPCA9685 address `0x40`

@@ -1,6 +1,6 @@
 # EvvServoPet-Lyra Luckfox Lyra Plus target
 
-このディレクトリはGarServoPet-Lyra固有の物理ターゲット実装です。
+このディレクトリはEvvServoPet-Lyra固有の物理ターゲット実装です。
 
 - `package.sh`: 固定ApplicationをARMv7 hard-floatでbuildしてSSH成果物を作る
 - `configure-target`: board modelを確認してFIT Device TreeのI2C1を有効にする
