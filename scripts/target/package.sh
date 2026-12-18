@@ -5,48 +5,48 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
-: "${GAR_PRODUCT_ID:?fixed Product entrypoint did not set GAR_PRODUCT_ID}"
+: "${EVV_PRODUCT_ID:?fixed Product entrypoint did not set EVV_PRODUCT_ID}"
 : "${GAR_TARGET:?fixed Product entrypoint did not set GAR_TARGET}"
-: "${GAR_TARGET_ARTIFACT_KIND:?fixed Product entrypoint did not set GAR_TARGET_ARTIFACT_KIND}"
-: "${GAR_TARGET_ARTIFACT_MANIFEST:?fixed Product entrypoint did not set GAR_TARGET_ARTIFACT_MANIFEST}"
-: "${GAR_TARGET_DEFAULT_CONFIG:?fixed Product entrypoint did not set GAR_TARGET_DEFAULT_CONFIG}"
-: "${GAR_TARGET_LOCAL_CONFIG:?fixed Product entrypoint did not set GAR_TARGET_LOCAL_CONFIG}"
+: "${EVV_TARGET_ARTIFACT_KIND:?fixed Product entrypoint did not set EVV_TARGET_ARTIFACT_KIND}"
+: "${EVV_TARGET_ARTIFACT_MANIFEST:?fixed Product entrypoint did not set EVV_TARGET_ARTIFACT_MANIFEST}"
+: "${EVV_TARGET_DEFAULT_CONFIG:?fixed Product entrypoint did not set EVV_TARGET_DEFAULT_CONFIG}"
+: "${EVV_TARGET_LOCAL_CONFIG:?fixed Product entrypoint did not set EVV_TARGET_LOCAL_CONFIG}"
 : "${GAR_APP_ID:?fixed Product entrypoint did not set GAR_APP_ID}"
-: "${GAR_APP_MANIFEST:?fixed Product entrypoint did not set GAR_APP_MANIFEST}"
+: "${EVV_APP_MANIFEST:?fixed Product entrypoint did not set EVV_APP_MANIFEST}"
 : "${GAR_APP_ROOT:?fixed Product entrypoint did not set GAR_APP_ROOT}"
-: "${GAR_APP_BUILD_GOAL:?fixed Product entrypoint did not set GAR_APP_BUILD_GOAL}"
-: "${GAR_APP_BINARY:?fixed Product entrypoint did not set GAR_APP_BINARY}"
-: "${GAR_APP_BINARY_NAME:?fixed Product entrypoint did not set GAR_APP_BINARY_NAME}"
-: "${GAR_APP_ENTRYPOINT:?fixed Product entrypoint did not set GAR_APP_ENTRYPOINT}"
-: "${GAR_APP_ENTRYPOINT_NAME:?fixed Product entrypoint did not set GAR_APP_ENTRYPOINT_NAME}"
-: "${GAR_APP_README:?fixed Product entrypoint did not set GAR_APP_README}"
-: "${GAR_APP_INSTALL_DIR:?fixed Product entrypoint did not set GAR_APP_INSTALL_DIR}"
-: "${GAR_APP_I2C_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_I2C_CONFIG_DEST}"
-: "${GAR_APP_CONNECTIONS_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_CONNECTIONS_CONFIG_DEST}"
-: "${GAR_APP_SERVO_CONFIG_DEST:?fixed Product entrypoint did not set GAR_APP_SERVO_CONFIG_DEST}"
-: "${GAR_HARDWARE_BINDING:?fixed Product entrypoint did not set GAR_HARDWARE_BINDING}"
-: "${GAR_RUNTIME_I2C_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_I2C_CONFIG}"
-: "${GAR_RUNTIME_CONNECTIONS_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_CONNECTIONS_CONFIG}"
-: "${GAR_RUNTIME_SERVO_CONFIG:?fixed Product entrypoint did not set GAR_RUNTIME_SERVO_CONFIG}"
+: "${EVV_APP_BUILD_GOAL:?fixed Product entrypoint did not set EVV_APP_BUILD_GOAL}"
+: "${EVV_APP_BINARY:?fixed Product entrypoint did not set EVV_APP_BINARY}"
+: "${EVV_APP_BINARY_NAME:?fixed Product entrypoint did not set EVV_APP_BINARY_NAME}"
+: "${EVV_APP_ENTRYPOINT:?fixed Product entrypoint did not set EVV_APP_ENTRYPOINT}"
+: "${EVV_APP_ENTRYPOINT_NAME:?fixed Product entrypoint did not set EVV_APP_ENTRYPOINT_NAME}"
+: "${EVV_APP_README:?fixed Product entrypoint did not set EVV_APP_README}"
+: "${EVV_APP_INSTALL_DIR:?fixed Product entrypoint did not set EVV_APP_INSTALL_DIR}"
+: "${EVV_APP_I2C_CONFIG_DEST:?fixed Product entrypoint did not set EVV_APP_I2C_CONFIG_DEST}"
+: "${EVV_APP_CONNECTIONS_CONFIG_DEST:?fixed Product entrypoint did not set EVV_APP_CONNECTIONS_CONFIG_DEST}"
+: "${EVV_APP_SERVO_CONFIG_DEST:?fixed Product entrypoint did not set EVV_APP_SERVO_CONFIG_DEST}"
+: "${EVV_HARDWARE_BINDING:?fixed Product entrypoint did not set EVV_HARDWARE_BINDING}"
+: "${EVV_RUNTIME_I2C_CONFIG:?fixed Product entrypoint did not set EVV_RUNTIME_I2C_CONFIG}"
+: "${EVV_RUNTIME_CONNECTIONS_CONFIG:?fixed Product entrypoint did not set EVV_RUNTIME_CONNECTIONS_CONFIG}"
+: "${EVV_RUNTIME_SERVO_CONFIG:?fixed Product entrypoint did not set EVV_RUNTIME_SERVO_CONFIG}"
 
 # Target-local settings may select an SDK, but cannot replace the fixed
 # Product/application/target composition.
-readonly GAR_PRODUCT_ID GAR_TARGET
-readonly GAR_TARGET_ARTIFACT_KIND GAR_TARGET_ARTIFACT_MANIFEST
-readonly GAR_TARGET_DEFAULT_CONFIG GAR_TARGET_LOCAL_CONFIG
-readonly GAR_APP_ID GAR_APP_MANIFEST GAR_APP_ROOT GAR_APP_BUILD_GOAL
-readonly GAR_APP_BINARY GAR_APP_BINARY_NAME GAR_APP_ENTRYPOINT
-readonly GAR_APP_ENTRYPOINT_NAME GAR_APP_README GAR_APP_INSTALL_DIR
-readonly GAR_APP_I2C_CONFIG_DEST GAR_APP_CONNECTIONS_CONFIG_DEST
-readonly GAR_APP_SERVO_CONFIG_DEST
-readonly GAR_HARDWARE_BINDING GAR_RUNTIME_I2C_CONFIG
-readonly GAR_RUNTIME_CONNECTIONS_CONFIG GAR_RUNTIME_SERVO_CONFIG
+readonly EVV_PRODUCT_ID GAR_TARGET
+readonly EVV_TARGET_ARTIFACT_KIND EVV_TARGET_ARTIFACT_MANIFEST
+readonly EVV_TARGET_DEFAULT_CONFIG EVV_TARGET_LOCAL_CONFIG
+readonly GAR_APP_ID EVV_APP_MANIFEST GAR_APP_ROOT EVV_APP_BUILD_GOAL
+readonly EVV_APP_BINARY EVV_APP_BINARY_NAME EVV_APP_ENTRYPOINT
+readonly EVV_APP_ENTRYPOINT_NAME EVV_APP_README EVV_APP_INSTALL_DIR
+readonly EVV_APP_I2C_CONFIG_DEST EVV_APP_CONNECTIONS_CONFIG_DEST
+readonly EVV_APP_SERVO_CONFIG_DEST
+readonly EVV_HARDWARE_BINDING EVV_RUNTIME_I2C_CONFIG
+readonly EVV_RUNTIME_CONNECTIONS_CONFIG EVV_RUNTIME_SERVO_CONFIG
 
 # shellcheck disable=SC1090
-source "$GAR_TARGET_DEFAULT_CONFIG"
-if [[ -f "$GAR_TARGET_LOCAL_CONFIG" ]]; then
+source "$EVV_TARGET_DEFAULT_CONFIG"
+if [[ -f "$EVV_TARGET_LOCAL_CONFIG" ]]; then
   # shellcheck disable=SC1090
-  source "$GAR_TARGET_LOCAL_CONFIG"
+  source "$EVV_TARGET_LOCAL_CONFIG"
 fi
 
 die() {
@@ -56,15 +56,15 @@ die() {
 
 [[ "$GAR_TARGET" == "luckfox-rk3506" ]] || \
   die "deployment target must be luckfox-rk3506: $GAR_TARGET"
-[[ "$GAR_PRODUCT_ID" == "gar-servo-pet" ]] || \
-  die "deployment product must be gar-servo-pet: $GAR_PRODUCT_ID"
+[[ "$EVV_PRODUCT_ID" == "gar-servo-pet" ]] || \
+  die "deployment product must be gar-servo-pet: $EVV_PRODUCT_ID"
 [[ "$GAR_APP_ID" == "gar-servo-pet" ]] || \
   die "this Product Target Capsule expects gar-servo-pet: $GAR_APP_ID"
-[[ "$GAR_TARGET_ARTIFACT_KIND" == "ssh-app" ]] || \
-  die "deployment artifact kind must be ssh-app: $GAR_TARGET_ARTIFACT_KIND"
+[[ "$EVV_TARGET_ARTIFACT_KIND" == "ssh-app" ]] || \
+  die "deployment artifact kind must be ssh-app: $EVV_TARGET_ARTIFACT_KIND"
 
 app_dir="$GAR_APP_ROOT"
-artifact_root_requested="${GAR_ARTIFACT_ROOT:-${repo_root}/artifacts/from-codespace}"
+artifact_root_requested="${EVV_ARTIFACT_ROOT:-${repo_root}/artifacts/from-codespace}"
 if [[ "$artifact_root_requested" != /* ]]; then
   artifact_root_requested="${repo_root}/${artifact_root_requested}"
 fi
@@ -79,8 +79,8 @@ esac
 case "$artifact_root" in
   "${repo_root}/"*|/tmp/gar-*) ;;
   *)
-    [[ "${GAR_ALLOW_EXTERNAL_ARTIFACT_ROOT:-0}" == 1 ]] || \
-      die "external artifact root requires GAR_ALLOW_EXTERNAL_ARTIFACT_ROOT=1: $artifact_root"
+    [[ "${EVV_ALLOW_EXTERNAL_ARTIFACT_ROOT:-0}" == 1 ]] || \
+      die "external artifact root requires EVV_ALLOW_EXTERNAL_ARTIFACT_ROOT=1: $artifact_root"
     ;;
 esac
 
@@ -88,9 +88,9 @@ case "$app_dir" in
   "${repo_root}/"*) ;;
   *) die "application directory must be inside the Product repository: $app_dir" ;;
 esac
-case "$GAR_APP_BINARY" in
+case "$EVV_APP_BINARY" in
   "${app_dir}/"*) ;;
-  *) die "application binary must be inside the Application Capsule: $GAR_APP_BINARY" ;;
+  *) die "application binary must be inside the Application Capsule: $EVV_APP_BINARY" ;;
 esac
 
 capsule_dir="${repo_root}/scripts/target"
@@ -99,18 +99,18 @@ i2c_overlay="${capsule_dir}/rk3506-gar-servo-pet-i2c1-overlay.dts"
 health_hook="${capsule_dir}/health"
 
 required_files=(
-  "$GAR_TARGET_ARTIFACT_MANIFEST"
-  "$GAR_APP_ENTRYPOINT"
-  "$GAR_APP_README"
-  "$GAR_RUNTIME_I2C_CONFIG"
-  "$GAR_RUNTIME_CONNECTIONS_CONFIG"
-  "$GAR_RUNTIME_SERVO_CONFIG"
+  "$EVV_TARGET_ARTIFACT_MANIFEST"
+  "$EVV_APP_ENTRYPOINT"
+  "$EVV_APP_README"
+  "$EVV_RUNTIME_I2C_CONFIG"
+  "$EVV_RUNTIME_CONNECTIONS_CONFIG"
+  "$EVV_RUNTIME_SERVO_CONFIG"
   "$target_configurer"
   "$i2c_overlay"
   "$health_hook"
 )
 if [[ "${1:-}" != clean ]]; then
-  required_files+=("$GAR_HARDWARE_BINDING")
+  required_files+=("$EVV_HARDWARE_BINDING")
 fi
 for required in "${required_files[@]}"; do
   [[ -f "$required" ]] || die "required input is missing: $required"
@@ -120,7 +120,7 @@ command -v python3 >/dev/null 2>&1 || die "python3 is required"
 
 artifact_is_this_target() {
   [[ -f "${artifact_root}/artifact.json" ]] || return 1
-  python3 - "${artifact_root}/artifact.json" "$GAR_TARGET" "$GAR_APP_ID" "$GAR_APP_INSTALL_DIR" <<'PY'
+  python3 - "${artifact_root}/artifact.json" "$GAR_TARGET" "$GAR_APP_ID" "$EVV_APP_INSTALL_DIR" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -138,7 +138,7 @@ PY
 
 artifact_is_replaceable_product_output() {
   [[ -f "${artifact_root}/artifact.json" ]] || return 1
-  python3 - "${artifact_root}/artifact.json" "$GAR_TARGET" "$GAR_APP_ID" "$GAR_APP_INSTALL_DIR" <<'PY'
+  python3 - "${artifact_root}/artifact.json" "$GAR_TARGET" "$GAR_APP_ID" "$EVV_APP_INSTALL_DIR" <<'PY'
 import json
 import sys
 from pathlib import Path
@@ -186,13 +186,13 @@ if [[ -n "$static_tools" ]]; then
   toolchain_bin="$(dirname "$target_cc")"
   dt_bin="$static_tools"
 else
-  sdk_root="${GAR_LUCKFOX_SDK_ROOT:-${LUCKFOX_LYRA_SDK_ROOT:-}}"
+  sdk_root="${EVV_LUCKFOX_SDK_ROOT:-${LUCKFOX_LYRA_SDK_ROOT:-}}"
   if [[ -z "$sdk_root" && -d "${repo_root}/../LuckFox/luckfox-lyra-sdk-250815" ]]; then
     sdk_root="$(realpath "${repo_root}/../LuckFox/luckfox-lyra-sdk-250815")"
   fi
-  triple="${GAR_LUCKFOX_TRIPLE:-arm-none-linux-gnueabihf}"
-  toolchain_bin="${GAR_LUCKFOX_TOOLCHAIN_BIN:-}"
-  runtime_root="${GAR_LUCKFOX_RUNTIME_ROOT:-}"
+  triple="${EVV_LUCKFOX_TRIPLE:-arm-none-linux-gnueabihf}"
+  toolchain_bin="${EVV_LUCKFOX_TOOLCHAIN_BIN:-}"
+  runtime_root="${EVV_LUCKFOX_RUNTIME_ROOT:-}"
   if [[ -n "$sdk_root" ]]; then
     toolchain_bin="${toolchain_bin:-${sdk_root}/prebuilts/gcc/linux-x86/arm/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf/bin}"
     runtime_root="${runtime_root:-${sdk_root}/output/buildroot/target}"
@@ -216,8 +216,8 @@ else
   [[ -n "$target_cc" && -x "$target_cc" ]] || {
     cat >&2 <<EOF
   luckfox-rk3506 package: official RK3506 compiler was not found.
-  Set GAR_LUCKFOX_SDK_ROOT in config/luckfox-rk3506.env, or set
-  GAR_LUCKFOX_TOOLCHAIN_BIN and GAR_LUCKFOX_RUNTIME_ROOT directly.
+  Set EVV_LUCKFOX_SDK_ROOT in config/luckfox-rk3506.env, or set
+  EVV_LUCKFOX_TOOLCHAIN_BIN and EVV_LUCKFOX_RUNTIME_ROOT directly.
 EOF
     exit 1
   }
@@ -230,7 +230,7 @@ EOF
   dt_bin="${runtime_root}/usr/bin"
 fi
 
-readelf_tool="${GAR_LUCKFOX_READELF:-}"
+readelf_tool="${EVV_LUCKFOX_READELF:-}"
 if [[ -z "$readelf_tool" && -n "$toolchain_bin" && -x "${toolchain_bin}/${triple}-readelf" ]]; then
   readelf_tool="${toolchain_bin}/${triple}-readelf"
 elif [[ -z "$readelf_tool" ]]; then
@@ -244,11 +244,11 @@ fi
 # The application manifest uses one target output path for every controller.
 # Force recompilation so switching from AArch64 to ARMv7 cannot reuse a stale
 # binary merely because its source timestamps are unchanged.
-make -B -C "$app_dir" "$GAR_APP_BUILD_GOAL" \
+make -B -C "$app_dir" "$EVV_APP_BUILD_GOAL" \
   TARGET_CC="$target_cc" TARGET_LDFLAGS=-static
-[[ -x "$GAR_APP_BINARY" ]] || die "target binary was not generated: $GAR_APP_BINARY"
+[[ -x "$EVV_APP_BINARY" ]] || die "target binary was not generated: $EVV_APP_BINARY"
 
-strip_tool="${GAR_LUCKFOX_STRIP:-}"
+strip_tool="${EVV_LUCKFOX_STRIP:-}"
 if [[ -z "$strip_tool" && -n "$toolchain_bin" && -x "${toolchain_bin}/${triple}-strip" ]]; then
   strip_tool="${toolchain_bin}/${triple}-strip"
 fi
@@ -256,13 +256,13 @@ if [[ -n "$strip_tool" && "$strip_tool" != */* ]]; then
   strip_tool="$(command -v "$strip_tool" || true)"
 fi
 if [[ -n "$strip_tool" ]]; then
-  "$strip_tool" "$GAR_APP_BINARY"
+  "$strip_tool" "$EVV_APP_BINARY"
 fi
 
-header="$($readelf_tool -h "$GAR_APP_BINARY")"
-attributes="$($readelf_tool -A "$GAR_APP_BINARY")"
-program_headers="$($readelf_tool -l "$GAR_APP_BINARY")"
-dynamic_section="$($readelf_tool -d "$GAR_APP_BINARY" 2>/dev/null || true)"
+header="$($readelf_tool -h "$EVV_APP_BINARY")"
+attributes="$($readelf_tool -A "$EVV_APP_BINARY")"
+program_headers="$($readelf_tool -l "$EVV_APP_BINARY")"
+dynamic_section="$($readelf_tool -d "$EVV_APP_BINARY" 2>/dev/null || true)"
 grep -Eq 'Class:[[:space:]]+ELF32' <<<"$header" || die "application binary is not ELF32"
 grep -Eq 'Machine:[[:space:]]+ARM' <<<"$header" || die "application binary is not ARM"
 grep -Eq 'Tag_CPU_arch:[[:space:]]+v7' <<<"$attributes" || die "application binary is not ARMv7"
@@ -324,12 +324,12 @@ cleanup() {
 trap cleanup EXIT
 
 app_package="${work_dir}/${GAR_APP_ID}"
-install -D -m 0755 "$GAR_APP_BINARY" "${app_package}/${GAR_APP_BINARY_NAME}"
-install -D -m 0755 "$GAR_APP_ENTRYPOINT" "${app_package}/${GAR_APP_ENTRYPOINT_NAME}"
-install -D -m 0644 "$GAR_APP_README" "${app_package}/README.md"
-install -D -m 0644 "$GAR_RUNTIME_I2C_CONFIG" "${app_package}/${GAR_APP_I2C_CONFIG_DEST}"
-install -D -m 0644 "$GAR_RUNTIME_CONNECTIONS_CONFIG" "${app_package}/${GAR_APP_CONNECTIONS_CONFIG_DEST}"
-install -D -m 0644 "$GAR_RUNTIME_SERVO_CONFIG" "${app_package}/${GAR_APP_SERVO_CONFIG_DEST}"
+install -D -m 0755 "$EVV_APP_BINARY" "${app_package}/${EVV_APP_BINARY_NAME}"
+install -D -m 0755 "$EVV_APP_ENTRYPOINT" "${app_package}/${EVV_APP_ENTRYPOINT_NAME}"
+install -D -m 0644 "$EVV_APP_README" "${app_package}/README.md"
+install -D -m 0644 "$EVV_RUNTIME_I2C_CONFIG" "${app_package}/${EVV_APP_I2C_CONFIG_DEST}"
+install -D -m 0644 "$EVV_RUNTIME_CONNECTIONS_CONFIG" "${app_package}/${EVV_APP_CONNECTIONS_CONFIG_DEST}"
+install -D -m 0644 "$EVV_RUNTIME_SERVO_CONFIG" "${app_package}/${EVV_APP_SERVO_CONFIG_DEST}"
 install -D -m 0755 "$target_configurer" "${app_package}/configure-target"
 install -D -m 0755 "$health_hook" "${app_package}/health"
 install -D -m 0644 "$i2c_overlay" "${app_package}/$(basename "$i2c_overlay")"
@@ -347,7 +347,7 @@ mkdir -p "$artifact_parent"
 next_root="$(mktemp -d "${artifact_parent}/.${artifact_name}.next.XXXXXX")"
 mkdir -p "${next_root}/files/${GAR_APP_ID}"
 cp -a "${app_package}/." "${next_root}/files/${GAR_APP_ID}/"
-install -m 0644 "$GAR_TARGET_ARTIFACT_MANIFEST" "${next_root}/artifact.json"
+install -m 0644 "$EVV_TARGET_ARTIFACT_MANIFEST" "${next_root}/artifact.json"
 
 if [[ -n "${SOURCE_DATE_EPOCH:-}" ]]; then
   [[ "$SOURCE_DATE_EPOCH" =~ ^[0-9]+$ ]] || die "SOURCE_DATE_EPOCH must be an integer"
@@ -359,13 +359,13 @@ cat >"${next_root}/bundle-info.txt" <<EOF
 ${GAR_PRODUCT_NAME:-GarServoPet} Luckfox Lyra Plus target bundle
 Generated: ${bundle_generated}
 Target ABI: ARMv7 hard-float (gnueabihf), static application
-Application: ${GAR_APP_INSTALL_DIR}/${GAR_APP_ENTRYPOINT_NAME}
+Application: ${EVV_APP_INSTALL_DIR}/${EVV_APP_ENTRYPOINT_NAME}
 Target configuration: guarded I2C1 FIT Device Tree update; first deploy may require reboot
 EOF
 
-[[ -x "${next_root}/files/${GAR_APP_ID}/${GAR_APP_ENTRYPOINT_NAME}" ]] || \
+[[ -x "${next_root}/files/${GAR_APP_ID}/${EVV_APP_ENTRYPOINT_NAME}" ]] || \
   die "staged application entrypoint is not executable"
-[[ -x "${next_root}/files/${GAR_APP_ID}/${GAR_APP_BINARY_NAME}" ]] || \
+[[ -x "${next_root}/files/${GAR_APP_ID}/${EVV_APP_BINARY_NAME}" ]] || \
   die "staged application binary is not executable"
 [[ -x "${next_root}/files/${GAR_APP_ID}/configure-target" ]] || \
   die "staged target configuration hook is not executable"
@@ -390,5 +390,5 @@ backup_root=""
 rm -rf -- "$work_dir"
 trap - EXIT
 
-echo "${GAR_APP_ID} ARMv7 application: ${GAR_APP_BINARY}"
+echo "${GAR_APP_ID} ARMv7 application: ${EVV_APP_BINARY}"
 echo "GAR target artifact: ${artifact_root}"

@@ -61,6 +61,6 @@ check:
 
 clean:
 	@if [ -x "$(PRODUCT_CLEAN_SCRIPT)" ]; then \
-		GAR_ARTIFACT_ROOT="$(ARTIFACT_ROOT)" \
+		EVV_ARTIFACT_ROOT="$(ARTIFACT_ROOT)" \
 			"$(PRODUCT_CLEAN_SCRIPT)" clean; \
 	fi

@@ -121,12 +121,12 @@
             "repos/app/simulation/server.py"
           ],
           "environment": {
-            "GAR_PRODUCT_ROOT": "{root}",
-            "GAR_SERVOCTL": "{root}/build/gar-servoctl",
+            "EVV_PRODUCT_ROOT": "{root}",
+            "EVV_SERVOCTL": "{root}/build/gar-servoctl",
             "GAR_BRIDGE_HOST": "127.0.0.1",
             "GAR_BRIDGE_PORT": "8080",
             "GAR_BRIDGE_ALLOWED_HOSTS": "127.0.0.1,localhost",
-            "GAR_PANEL_PORT": "8767"
+            "EVV_PANEL_PORT": "8767"
           }
         }
       ],

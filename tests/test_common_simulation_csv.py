@@ -22,7 +22,7 @@ class CommonSimulationCsvTests(unittest.TestCase):
     def test_simulator_reads_the_physical_csv_without_an_alternate_bus_table(self):
         with (ROOT/'hardware/i2c.csv').open(newline='') as stream:row=next(csv.DictReader(stream))
         with server_module() as server:
-            self.assertEqual(str(ROOT/'hardware/i2c.csv'),os.environ['GAR_I2C_CONFIG'])
+            self.assertEqual(str(ROOT/'hardware/i2c.csv'),os.environ['EVV_I2C_CONFIG'])
             self.assertEqual(row['dev'],server.I2C_DEVICE)
             self.assertFalse((ROOT/'simulation/hardware/i2c.csv').exists())
             with patch.object(server,'require_virtual_i2c') as guard:

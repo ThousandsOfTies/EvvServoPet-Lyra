@@ -7,7 +7,7 @@ import urllib.request
 
 ROOT=Path(__file__).resolve().parents[1]
 PRODUCT=json.loads((ROOT/'product.json').read_text(encoding='utf-8'))
-PORT=int(next(s for s in PRODUCT['simulation']['snapshot']['services'] if s['name']=='panel')['environment']['GAR_PANEL_PORT'])
+PORT=int(next(s for s in PRODUCT['simulation']['snapshot']['services'] if s['name']=='panel')['environment']['EVV_PANEL_PORT'])
 BASE='http://127.0.0.1:'+str(PORT)
 def request(path,value=None,raw=False):
     data=None if value is None else json.dumps(value).encode()

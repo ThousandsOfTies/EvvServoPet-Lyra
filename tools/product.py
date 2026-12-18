@@ -98,20 +98,20 @@ def build_environment(root=ROOT, *, clean=False):
     from i2c_binding import generate
     binding=root/'.gar/composition/i2c-binding.json' if clean else generate(root,data,'luckfox-rk3506')
     values={
-        'GAR_PRODUCT_ID':app['id'],'GAR_TARGET':'luckfox-rk3506','GAR_TARGET_ARTIFACT_KIND':'ssh-app',
-        'GAR_TARGET_ARTIFACT_MANIFEST':str(root/data['deployment']['manifest']),
-        'GAR_TARGET_DEFAULT_CONFIG':str(root/'config/luckfox-rk3506.env.example'),
-        'GAR_TARGET_LOCAL_CONFIG':str(root/'config/luckfox-rk3506.env'),
-        'GAR_APP_ID':app['id'],'GAR_APP_MANIFEST':str(application/'app.json'),
-        'GAR_APP_ROOT':str(application),'GAR_APP_BUILD_GOAL':build['goal'],
-        'GAR_APP_BINARY':str(application/build['binary']),'GAR_APP_BINARY_NAME':build['artifact_name'],
-        'GAR_APP_ENTRYPOINT':str(application/runtime['entrypoint']),
-        'GAR_APP_ENTRYPOINT_NAME':runtime['entrypoint'],'GAR_APP_README':str(application/runtime['readme']),
-        'GAR_APP_INSTALL_DIR':runtime['install_dir'],'GAR_HARDWARE_BINDING':str(binding),
+        'EVV_PRODUCT_ID':app['id'],'GAR_TARGET':'luckfox-rk3506','EVV_TARGET_ARTIFACT_KIND':'ssh-app',
+        'EVV_TARGET_ARTIFACT_MANIFEST':str(root/data['deployment']['manifest']),
+        'EVV_TARGET_DEFAULT_CONFIG':str(root/'config/luckfox-rk3506.env.example'),
+        'EVV_TARGET_LOCAL_CONFIG':str(root/'config/luckfox-rk3506.env'),
+        'GAR_APP_ID':app['id'],'EVV_APP_MANIFEST':str(application/'app.json'),
+        'GAR_APP_ROOT':str(application),'EVV_APP_BUILD_GOAL':build['goal'],
+        'EVV_APP_BINARY':str(application/build['binary']),'EVV_APP_BINARY_NAME':build['artifact_name'],
+        'EVV_APP_ENTRYPOINT':str(application/runtime['entrypoint']),
+        'EVV_APP_ENTRYPOINT_NAME':runtime['entrypoint'],'EVV_APP_README':str(application/runtime['readme']),
+        'EVV_APP_INSTALL_DIR':runtime['install_dir'],'EVV_HARDWARE_BINDING':str(binding),
     }
     for name,key in (('I2C','i2c'),('CONNECTIONS','connections'),('SERVO','servo_calibration')):
-        values[f'GAR_APP_{name}_CONFIG_DEST']=runtime['configuration'][key]
-        values[f'GAR_RUNTIME_{name}_CONFIG']=str(root/data['hardware'][key])
+        values[f'EVV_APP_{name}_CONFIG_DEST']=runtime['configuration'][key]
+        values[f'EVV_RUNTIME_{name}_CONFIG']=str(root/data['hardware'][key])
     return values
 
 

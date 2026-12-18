@@ -44,10 +44,10 @@ def run():
         sim.launch([
             sys.executable, str(ROOT / PRODUCT["simulation"]["native_artifact"]["entrypoint"]),
         ], env={
-            "GAR_PRODUCT_ROOT": str(ROOT),
-            "GAR_SERVOCTL": str(CONTROL),
-            "GAR_SERVO_STOP_FILE": str(sim.directory / "servo.stop"),
-            "GAR_BUILD_ID": build_id,
+            "EVV_PRODUCT_ROOT": str(ROOT),
+            "EVV_SERVOCTL": str(CONTROL),
+            "EVV_SERVO_STOP_FILE": str(sim.directory / "servo.stop"),
+            "EVV_BUILD_ID": build_id,
         })
         until(lambda: healthy(HEALTH), children=sim.children)
         sim.wait()

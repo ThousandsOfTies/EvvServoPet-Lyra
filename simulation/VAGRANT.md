@@ -16,7 +16,7 @@ gar sim stop host --workspace Local/GarServoPet-Lyra
 ```
 
 buildは選択したLinux BuildEnvironmentで実行します。Windowsで既存のnative builderを使う場合は
-WSL経由で実行し、既定のbuild userはrootです。`GAR_WSL_BUILD_USER`で指定できます。
+WSL経由で実行し、既定のbuild userはrootです。`EVV_WSL_BUILD_USER`で指定できます。
 VMへソースを送ってcompileしません。simulation成果物のstagingは`artifacts/native-simulation/`で、
 実機向けの既存`artifacts/from-codespace/`は保持します。deployとstartはbuildを暗黙に実行しません。
 

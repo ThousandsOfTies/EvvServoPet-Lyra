@@ -62,7 +62,7 @@ EvvServoPet-Lyra/
 
 `scripts/product-target-build.sh` は固定値を設定して
 `scripts/target/package.sh` を直接呼びます。Deployment Profile、
-`GAR_DEPLOYMENT`、dispatcher は使用しません。`GAR_TARGET` に
+`EVV_DEPLOYMENT`、dispatcher は使用しません。`GAR_TARGET` に
 `luckfox-rk3506` 以外が渡された場合は構成ミスとして終了します。
 
 ## セットアップと検証
@@ -92,7 +92,7 @@ commit・pushし、その後でこのリポジトリのsubmodule pointerを更�
 
 ```bash
 cp config/luckfox-rk3506.env.example config/luckfox-rk3506.env
-# GAR_LUCKFOX_SDK_ROOT を編集
+# EVV_LUCKFOX_SDK_ROOT を編集
 scripts/product-target-build.sh
 ```
 
