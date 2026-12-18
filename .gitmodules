@@ -1,9 +1,9 @@
-[submodule "sources/gar-servo-pet"]
-	path = sources/gar-servo-pet
-	url = https://github.com/ThousandsOfTies/gar-servo-pet
-[submodule "sources/gar-tools"]
-	path = sources/gar-tools
-	url = https://github.com/ThousandsOfTies/gar-tools
-[submodule "sources/board-lyra-plus"]
-	path = sources/board-lyra-plus
-	url = https://github.com/ThousandsOfTies/gar-board-lyra-plus.git
+[submodule "repos/app"]
+	path = repos/app
+	url = https://github.com/ThousandsOfTies/evv-app-servo-pet
+[submodule "repos/tools"]
+	path = repos/tools
+	url = https://github.com/ThousandsOfTies/evv-tools
+[submodule "repos/board"]
+	path = repos/board
+	url = https://github.com/ThousandsOfTies/evv-board-lyra-plus.git

@@ -21,7 +21,7 @@ class ProductContractTests(unittest.TestCase):
             (REPO_ROOT / "config" / "artifact.json").read_text(encoding="utf-8")
         )
         app = json.loads(
-            (REPO_ROOT / "sources" / "gar-servo-pet" / "app.json").read_text(
+            (REPO_ROOT / "repos" / "app" / "app.json").read_text(
                 encoding="utf-8"
             )
         )

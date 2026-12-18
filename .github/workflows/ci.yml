@@ -1,4 +1,4 @@
-name: GarServoPet Lyra CI
+name: EvvServoPet Lyra CI
 
 on:
   push:
@@ -20,20 +20,20 @@ jobs:
           sudo apt-get install --yes device-tree-compiler gcc-arm-linux-gnueabihf
           make check
           for component in servo-model.mjs pca9685.js sg90.js; do
-            node --check "sources/gar-servo-pet/simulation/panel/components/$component"
-            node --check "sources/gar-tools/web-simulator/components/$component"
+            node --check "repos/app/simulation/panel/components/$component"
+            node --check "repos/tools/web-simulator/components/$component"
           done
-          make -B -C sources/gar-servo-pet target-build \
+          make -B -C repos/app target-build \
             TARGET_CC=arm-linux-gnueabihf-gcc TARGET_LDFLAGS=-static
-          readelf -h sources/gar-servo-pet/build/target/gar-servoctl \
+          readelf -h repos/app/build/target/gar-servoctl \
             | grep -Eq 'Class:[[:space:]]+ELF32'
-          readelf -h sources/gar-servo-pet/build/target/gar-servoctl \
+          readelf -h repos/app/build/target/gar-servoctl \
             | grep -Eq 'Machine:[[:space:]]+ARM'
-          readelf -A sources/gar-servo-pet/build/target/gar-servoctl \
+          readelf -A repos/app/build/target/gar-servoctl \
             | grep -Eq 'Tag_ABI_VFP_args:[[:space:]]+VFP registers'
-          sources/gar-servo-pet/build/host/gar-servoctl \
+          repos/app/build/host/gar-servoctl \
             --i2c-config hardware/i2c.csv \
             --servo-config hardware/servo-calibration.csv validate
-          test -f sources/gar-servo-pet/README.md
-          test -f sources/gar-tools/README.md
+          test -f repos/app/README.md
+          test -f repos/tools/README.md
           git submodule status --recursive

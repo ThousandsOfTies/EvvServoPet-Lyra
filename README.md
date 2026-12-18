@@ -18,19 +18,19 @@ evv product build --for simulation
 
 The default build uses the RK3506 Buildroot toolchain and runtime sysroot. For a standalone cross-build, see [Optional static ARMv7 build on Debian / WSL](#optional-static-armv7-build-on-debian--wsl).
 
-## GarServoPet-Lyra
+## EvvServoPet-Lyra
 
-ブラウザシミュレーション：[Motion Studio](https://github.com/ThousandsOfTies/gar-servo-pet/tree/c21facf036c8d4e1ff5423bf74502ff66942c816/simulation/panel)。Productルートで
+ブラウザシミュレーション：[Motion Studio](https://github.com/ThousandsOfTies/evv-app-servo-pet/tree/c21facf036c8d4e1ff5423bf74502ff66942c816/simulation/panel)。Productルートで
 
 ```sh
-python sources/gar-tools/web-simulator/serve.py --panel sources/gar-servo-pet/simulation/panel --port 8766
+python repos/tools/web-simulator/serve.py --panel repos/app/simulation/panel --port 8766
 ```
 
 を実行し、ブラウザで http://127.0.0.1:8766 を開くと、VMなしで4サーボのデモを操作できます。
 
 
 GarServoPet の Luckfox Lyra Plus（RK3506）製品リポジトリです。1つの
-Application Capsule `gar-servo-pet` と、1つの物理ターゲット
+Application Capsule `evv-app-servo-pet` と、1つの物理ターゲット
 `luckfox-rk3506` を固定して構成します。
 
 このリポジトリにはターゲット選択機能がありません。別のコントローラを使う
@@ -40,7 +40,7 @@ Application Capsule `gar-servo-pet` と、1つの物理ターゲット
 ## 構成
 
 ```text
-GarServoPet-Lyra/
+EvvServoPet-Lyra/
   config/
     artifact.json                 # Lyra用GAR成果物契約
     luckfox-rk3506.env.example    # SDK/toolchain設定例
@@ -53,10 +53,11 @@ GarServoPet-Lyra/
   scripts/
     product-target-build.sh       # GARから呼ばれる固定entrypoint
     target/                       # Lyra固有package・DT・health hook
-  sources/
-    gar-servo-pet/                # 共通Application Capsule submodule
-    gar-tools/                    # 共通Target Pack submodule
-  sources/gar-servo-pet/simulation/panel/  # 共通 Motion Studio
+  repos/
+    app/                              # 共通Application Capsule submodule
+    tools/                        # 共通Target Pack submodule
+    board/                      # Lyra Plus board submodule
+  repos/app/simulation/panel/  # 共通 Motion Studio
 ```
 
 `scripts/product-target-build.sh` は固定値を設定して
@@ -68,8 +69,8 @@ GarServoPet-Lyra/
 
 ```bash
 git clone --recurse-submodules \
-  https://github.com/ThousandsOfTies/GarServoPet-Lyra.git
-cd GarServoPet-Lyra
+  https://github.com/ThousandsOfTies/EvvServoPet-Lyra.git
+cd EvvServoPet-Lyra
 make setup
 make check
 ```

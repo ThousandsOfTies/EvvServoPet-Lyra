@@ -1,4 +1,4 @@
-# GarServoPet Luckfox Lyra Plus target
+# EvvServoPet-Lyra Luckfox Lyra Plus target
 
 このディレクトリはGarServoPet-Lyra固有の物理ターゲット実装です。
 

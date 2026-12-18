@@ -2,9 +2,9 @@
   "schema_version": 1,
   "id": "gar-servo-pet-lyra",
   "components": {
-    "application": "sources/gar-servo-pet",
-    "tools": "sources/gar-tools",
-    "board": "sources/board-lyra-plus"
+    "application": "repos/app",
+    "tools": "repos/tools",
+    "board": "repos/board"
   },
   "board_profile": "buildroot-spinand",
   "hardware": {
@@ -57,21 +57,21 @@
       "validator": "tools/product.py",
       "sources": [
         "product.json",
-        "sources/gar-servo-pet/src",
-        "sources/gar-servo-pet/app.json",
-        "sources/gar-servo-pet/simulation",
+        "repos/app/src",
+        "repos/app/app.json",
+        "repos/app/simulation",
         "hardware",
-        "sources/gar-tools/targets/linux-device/runtime/i2c-stub",
-        "sources/gar-tools/targets/linux-device/runtime/web-bridge",
-        "sources/gar-tools/targets/linux-device/runtime/hardware-csv",
-        "sources/gar-tools/web-simulator/components"
+        "repos/tools/targets/linux-device/runtime/i2c-stub",
+        "repos/tools/targets/linux-device/runtime/web-bridge",
+        "repos/tools/targets/linux-device/runtime/hardware-csv",
+        "repos/tools/web-simulator/components"
       ],
       "commands": [
         [
           "make",
           "-B",
           "-C",
-          "sources/gar-tools/targets/linux-device/runtime/i2c-stub",
+          "repos/tools/targets/linux-device/runtime/i2c-stub",
           "CC={cc}",
           "BIN={build}/cuse_i2c"
         ],
@@ -80,11 +80,11 @@
           "-std=c11",
           "-D_POSIX_C_SOURCE=200809L",
           "-O2",
-          "-Isources/gar-servo-pet/src",
-          "sources/gar-servo-pet/src/main.c",
-          "sources/gar-servo-pet/src/config.c",
-          "sources/gar-servo-pet/src/motion.c",
-          "sources/gar-servo-pet/src/pca9685.c",
+          "-Irepos/app/src",
+          "repos/app/src/main.c",
+          "repos/app/src/config.c",
+          "repos/app/src/motion.c",
+          "repos/app/src/pca9685.c",
           "-o",
           "{build}/gar-servoctl"
         ]
@@ -93,7 +93,7 @@
         "cuse_i2c",
         "gar-servoctl"
       ],
-      "entrypoint": "sources/gar-servo-pet/simulation/server.py",
+      "entrypoint": "repos/app/simulation/server.py",
       "output": "artifacts/native-simulation"
     },
     "snapshot": {
@@ -118,7 +118,7 @@
           ],
           "command": [
             "/usr/bin/python3",
-            "sources/gar-servo-pet/simulation/server.py"
+            "repos/app/simulation/server.py"
           ],
           "environment": {
             "GAR_PRODUCT_ROOT": "{root}",

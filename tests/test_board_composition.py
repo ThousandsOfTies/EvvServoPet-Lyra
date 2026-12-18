@@ -14,13 +14,13 @@ SPEC.loader.exec_module(product)
 class BoardCompositionTests(unittest.TestCase):
     def fixture(self, root):
         shutil.copyfile(ROOT / 'product.json', root / 'product.json')
-        for relative in ('hardware', 'config', 'sources/board-lyra-plus'):
+        for relative in ('hardware', 'config', 'repos/board'):
             shutil.copytree(ROOT / relative, root / relative, ignore=shutil.ignore_patterns('.git', '__pycache__'))
-        for relative in ('sources/gar-servo-pet/app.json', 'scripts/product-target-build.sh'):
+        for relative in ('repos/app/app.json', 'scripts/product-target-build.sh'):
             path = root / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / relative, path)
-        shutil.copytree(ROOT/'sources/gar-tools/composition',root/'sources/gar-tools/composition',
+        shutil.copytree(ROOT/'repos/tools/composition',root/'repos/tools/composition',
                         ignore=shutil.ignore_patterns('__pycache__'))
 
     def test_current_product_has_fixed_three_component_composition(self):
@@ -42,7 +42,7 @@ class BoardCompositionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.fixture(root)
-            path = root / 'sources/board-lyra-plus/board.json'
+            path = root / 'repos/board/board.json'
             data = json.loads(path.read_text())
             data['id'] = 'lyra-zero-w'
             path.write_text(json.dumps(data))

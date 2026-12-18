@@ -1,4 +1,4 @@
-# GarServoPet-Lyra hardware
+# EvvServoPet-Lyra hardware
 
 このディレクトリは、Lyra版GarServoPet固有の配線と機械校正を所有します。
 
@@ -14,7 +14,7 @@
 
 Lyra pinmux実装は
 `scripts/target/rk3506-gar-servo-pet-i2c1-overlay.dts` に隔離されています。
-Product固有のCSVや校正値を `sources/gar-tools/targets` に置かないでください。
+Product固有のCSVや校正値を `repos/tools/targets` に置かないでください。
 
 servo V+はcontroller boardとは別の5 V電源を使い、GNDのみ共有します。実機で
 負荷時の電流と可動域を測るまでは、現在のpulse envelopeを広げないでください。
